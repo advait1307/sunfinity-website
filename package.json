@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npx tsc && vite build",
+    "build": "tsc && vite build && vite build --ssr scripts/render.tsx --outDir node_modules/.sunfinity --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "studio": "npm --prefix studio run dev",
-    "studio:deploy": "npm --prefix studio run deploy"
+    "studio:deploy": "npm --prefix studio run deploy",
+    "test:seo": "node scripts/test-seo.mjs"
   },
   "dependencies": {
     "@sanity/client": "^7.26.0",
