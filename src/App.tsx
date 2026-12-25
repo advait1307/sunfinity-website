@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import Metadata from './app/Metadata'
 import Home from './app/pages/Home'
 import About from './app/pages/About'
 import Partnerships from './app/pages/Partnerships'
@@ -14,35 +16,41 @@ import Careers from './app/pages/Careers'
 import CareerJob from './app/pages/CareerJob'
 import Podcasts from './app/pages/Podcasts'
 
-function ScrollToTop() {
+function RouteEffects() {
   const { pathname } = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  return null
+  return createPortal(<Metadata path={pathname} />, document.head)
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/partnerships" element={<Partnerships />} />
-        <Route path="/advanced-data-services" element={<AdvancedDataServices />} />
-        <Route path="/upskilling-services" element={<UpskillingServices />} />
-        <Route path="/salesforce-consulting" element={<SalesforceConsulting />} />
-        <Route path="/business-intelligence-and-analytics" element={<BusinessIntelligenceAndAnalytics />} />
-        <Route path="/staffing-services" element={<StaffingServices />} />
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/blogs/:slug" element={<BlogPost />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/careers/:slug" element={<CareerJob />} />
-        <Route path="/podcasts" element={<Podcasts />} />
-      </Routes>
+      <RouteEffects />
+      <SiteRoutes />
     </BrowserRouter>
+  )
+}
+
+export function SiteRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/partnerships" element={<Partnerships />} />
+      <Route path="/advanced-data-services" element={<AdvancedDataServices />} />
+      <Route path="/upskilling-services" element={<UpskillingServices />} />
+      <Route path="/salesforce-consulting" element={<SalesforceConsulting />} />
+      <Route path="/business-intelligence-and-analytics" element={<BusinessIntelligenceAndAnalytics />} />
+      <Route path="/staffing-services" element={<StaffingServices />} />
+      <Route path="/blogs" element={<Blogs />} />
+      <Route path="/blogs/:slug" element={<BlogPost />} />
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/careers/:slug" element={<CareerJob />} />
+      <Route path="/podcasts" element={<Podcasts />} />
+    </Routes>
   )
 }
