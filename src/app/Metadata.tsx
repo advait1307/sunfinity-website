@@ -20,7 +20,10 @@ function shorten(value: string, length: number) {
 export default function Metadata({ path }: { path: string }) {
   const page = pages[path]
   // A job is loaded by the existing Sanity hooks. Never canonicalize it to the listing.
-  if (!page) return <title data-seo="">Sunfinity Technology Solutions</title>
+  if (!page) {
+    if (path.startsWith('/careers/')) return <title data-seo="">Careers | Sunfinity</title>
+    return <><title data-seo="">Page not found | Sunfinity</title><meta data-seo="" name="robots" content="noindex" /></>
+  }
   const { post, name } = page
   const url = origin + path
   const title = shorten(page.title, 60)

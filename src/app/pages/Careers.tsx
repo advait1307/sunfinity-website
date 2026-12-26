@@ -1,17 +1,14 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Briefcase, MapPin, ArrowRight, Hash } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 import { useJobListings } from '../hooks/useJobListings'
 
 export default function Careers() {
   const { jobs, loading, error } = useJobListings()
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#ed8416] to-[#9d5710] overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
@@ -30,7 +27,7 @@ export default function Careers() {
             <span className="inline-block bg-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
               Join us
             </span>
-            <h1 className="text-5xl md:text-7xl font-black mb-6">Careers</h1>
+            <h1 className="page-heading text-white mb-6">Careers</h1>
             <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
               Help enterprises simplify the complex. <br />
               Explore open roles at Sunfinity.
@@ -71,7 +68,7 @@ export default function Careers() {
                 great talent. Send us your resume at{' '}
                 <a
                   href="mailto:sales@sunfinity.tech"
-                  className="text-[#ed8416] font-medium hover:underline"
+                  className="text-[#B05600] font-medium hover:underline"
                 >
                   sales@sunfinity.tech
                 </a>{' '}
@@ -92,7 +89,7 @@ export default function Careers() {
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#ed8416] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-100">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#B05600] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-100">
                           <Hash className="w-3.5 h-3.5" />
                           {job.id}
                         </span>
@@ -131,8 +128,6 @@ export default function Careers() {
           )}
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

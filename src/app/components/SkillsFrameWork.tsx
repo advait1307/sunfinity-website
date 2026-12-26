@@ -54,7 +54,7 @@ const tiers = [
 export default function SESkillsFramework() {
   const [hovered, setHovered] = useState<string | null>(null)
   const cardsGridRef = useRef<HTMLDivElement>(null)
-  const [cardColumns, setCardColumns] = useState(3);
+  const [cardColumns, setCardColumns] = useState(1);
 
   useBrowserLayoutEffect(() => {
     const el = cardsGridRef.current;
@@ -106,7 +106,7 @@ export default function SESkillsFramework() {
               <div style={{ width: 34, height: 34, borderRadius: "50%", background: tier.color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 600, color: "#fff" }}>
                 {tier.level}
               </div>
-              <span style={{ fontSize: 11, fontWeight: 500, color: "#6b7280", whiteSpace: "nowrap", marginTop: 6 }}>{tier.label}</span>
+              <span style={{ fontSize: 11, fontWeight: 500, color: "#6b7280", textAlign: "center", marginTop: 6 }}>{tier.label}</span>
             </div>
             {i < tiers.length - 1 && (
               <div style={{ flex: 1, height: 1.5, background: `linear-gradient(90deg, ${tier.color}, ${tiers[i + 1].color})`, margin: "0 8px", marginBottom: 18 }} />

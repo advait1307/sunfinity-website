@@ -68,3 +68,12 @@ for (const path of ['/advanced-data-services', '/business-intelligence-and-analy
   for (const panel of panels) assert.ok(html.includes('id="' + panel + '"'))
 }
 console.log('Podcast titles, service navigation and accordion controls checked')
+
+for (const path of [...paths.filter(path => path !== '/careers'), '/404']) {
+  const html = await readFile('dist' + (path === '/' ? '/index' : path) + '.html', 'utf8')
+  assert.equal(html.match(/<main\b/g)?.length, 1, path)
+  assert.ok(html.includes('id="main-content"') && html.includes('href="#main-content"'), path)
+  if (path === '/404' || path === '/podcasts') assert.ok(html.includes('orange-grid'), path)
+}
+assert.ok(!paths.includes('/404'))
+console.log('Main landmarks, skip links and 404 template checked')

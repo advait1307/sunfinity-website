@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { TrendingUp, CheckCircle, Quote } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 import PresalesGears from '../components/PresalesGears'
 import SESkillsFramework from '../components/SkillsFrameWork'
 
@@ -23,9 +22,7 @@ const verticals = [
 
 export default function UpskillingServices() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#ed8416] to-[#9d5710] overflow-hidden">
         <div
@@ -45,7 +42,7 @@ export default function UpskillingServices() {
             <span className="inline-block bg-white/20 text-sm font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
               Complex Sales, Simplified
             </span>
-            <h1 className="text-5xl md:text-7xl font-black mb-6">UpSkilling Services</h1>
+            <h1 className="page-heading text-white mb-6">UpSkilling Services</h1>
             <p className="text-white/80 text-xl max-w-3xl mx-auto">Strengthening Technical Sales Functions</p>
           </motion.div>
         </div>
@@ -184,9 +181,6 @@ export default function UpskillingServices() {
           </a>
         </div>
       </section>
-      
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

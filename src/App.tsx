@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Metadata from './app/Metadata'
+import NotFound from './app/pages/NotFound'
 import Home from './app/pages/Home'
 import About from './app/pages/About'
 import Partnerships from './app/pages/Partnerships'
@@ -53,6 +54,7 @@ export function SiteRoutes() {
       <Route path="/careers" element={<Careers />} />
       <Route path="/careers/:slug" element={<CareerJob />} />
       <Route path="/podcasts" element={<Podcasts />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }

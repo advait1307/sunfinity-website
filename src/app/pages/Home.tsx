@@ -3,8 +3,7 @@ import { serviceLinks } from '../data/serviceLinks'
 import { motion } from 'framer-motion'
 import { Database, Cloud, ChevronRight, ArrowRight, BarChart2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 
 const partnerLogos = [
   { name: 'EDB Postgres', src: '/images/edb-postgres.png' },
@@ -72,15 +71,13 @@ const services: Service[] = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       {/* ── Hero ── */}
       <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#ed8416] via-[#c96d12] to-[#9d5710]" />
         <div className="absolute inset-0 opacity-15">
-          <SiteImage priority
+          <SiteImage loading="eager"
             src="/images/hero-bg.jpg"
             alt=""
             className="w-full h-full object-cover"
@@ -171,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* ── Services Section ── */}
-      <section id="services" aria-labelledby="services-heading" className="scroll-mt-20 pt-16 pb-28 bg-white">
+      <section id="services" aria-labelledby="services-heading" className="pt-16 pb-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -288,9 +285,7 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }
 

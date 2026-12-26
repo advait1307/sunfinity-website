@@ -1,8 +1,8 @@
+import NotFound from './NotFound'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Calendar } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 import BlogArticleBlocks from '../components/BlogArticleBlocks'
 import { getPostBySlug } from '../data/blog'
 
@@ -10,25 +10,10 @@ export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
   const post = slug ? getPostBySlug(slug) : undefined
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-[#f4f4f2]">
-        <Navigation />
-        <div className="max-w-2xl mx-auto px-6 pt-40 pb-24 text-center">
-          <h1 className="text-3xl font-bold text-stone-900 mb-4">Post not found</h1>
-          <p className="text-stone-600 mb-8">This article may have been moved or removed.</p>
-          <Link to="/blogs" className="text-[#ed8416] font-semibold hover:text-[#c96d12]">
-            ← Back to blog
-          </Link>
-        </div>
-        <Footer />
-      </div>
-    )
-  }
-  return (
-    <div className="min-h-screen bg-[#f4f4f2]">
-      <Navigation />
+  if (!post) return <NotFound kind="post" />
 
+  return (
+    <PageLayout className="min-h-screen bg-[#f4f4f2]">
       <article className="pt-28 pb-20 md:pt-32 md:pb-24">
         <div className="w-full max-w-4xl min-w-0 mx-auto px-3 sm:px-6 lg:px-8">
           <motion.div
@@ -38,7 +23,7 @@ export default function BlogPost() {
           >
             <Link
               to="/blogs"
-              className="inline-flex items-center gap-2 text-sm font-medium text-stone-500 hover:text-[#ed8416] mb-8 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-stone-500 hover:text-[#B05600] mb-8 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               All posts
@@ -85,8 +70,6 @@ export default function BlogPost() {
           </motion.div>
         </div>
       </article>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

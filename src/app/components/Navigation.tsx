@@ -22,6 +22,10 @@ export default function Navigation() {
 
   return (
     <nav
+      aria-label="Main navigation"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false)
+      }}
       onKeyDown={event => {
         if (event.key === 'Escape' && mobileOpen) {
           setMobileOpen(false)
@@ -32,7 +36,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-[80px]">
           {/* Logo */}
-          <Link to="/" className="flex items-center py-1">
+          <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center py-1">
             <SiteImage priority
               src="/images/sunfinity-logo-main.png"
               alt="Sunfinity Technology Solutions"
@@ -92,6 +96,7 @@ export default function Navigation() {
             <Link to="/podcasts" className={linkClass('/podcasts')}>Podcast</Link>
             <Link to="/careers" className={linkClass('/careers')}>Careers</Link>
             <a
+              onClick={() => setMobileOpen(false)}
               href="mailto:sales@sunfinity.tech"
               className="bg-[#ed8416] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#c96d12] transition-colors"
             >
@@ -104,6 +109,7 @@ export default function Navigation() {
             id="mobile-toggle"
             aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? 'mobile-links' : undefined}
             className="lg:hidden p-2 text-gray-700"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
@@ -113,7 +119,7 @@ export default function Navigation() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="lg:hidden max-h-[calc(100dvh-80px)] overflow-y-auto py-4 border-t border-gray-100 space-y-1">
+          <div id="mobile-links" className="lg:hidden max-h-[calc(100dvh-80px)] overflow-y-auto py-4 border-t border-gray-100 space-y-1">
             {[
               { to: '/', label: 'Home' },
               { to: '/about', label: 'About' },
@@ -133,6 +139,7 @@ export default function Navigation() {
               </Link>
             ))}
             <a
+              onClick={() => setMobileOpen(false)}
               href="mailto:sales@sunfinity.tech"
               className="block mx-4 mt-2 bg-[#ed8416] text-white px-5 py-2.5 rounded-lg font-medium text-center"
             >

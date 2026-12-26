@@ -1,3 +1,4 @@
+import NotFound from './NotFound'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -9,8 +10,7 @@ import {
   MapPin,
   UserRound,
 } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 import { buildApplicationMailto, type JobManager } from '../data/careers'
 import { useJobBySlug } from '../hooks/useJobBySlug'
 
@@ -23,7 +23,7 @@ function ManagerCard({
 }) {
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#ed8416] mb-3">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-[#B05600] mb-3">{label}</p>
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
           <UserRound className="w-5 h-5 text-[#ed8416]" />
@@ -34,7 +34,7 @@ function ManagerCard({
           {manager.email && (
             <a
               href={`mailto:${manager.email}`}
-              className="inline-flex items-center gap-1.5 text-sm text-[#ed8416] hover:text-[#c96d12] mt-2 break-all"
+              className="inline-flex items-center gap-1.5 text-sm text-[#B05600] hover:text-[#994900] mt-2 break-all"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               {manager.email}
@@ -52,34 +52,16 @@ export default function CareerJob() {
 
   if (loading || job === undefined) {
     return (
-      <div className="min-h-screen bg-stone-50">
-        <Navigation />
+      <PageLayout className="min-h-screen bg-stone-50">
         <div className="max-w-3xl mx-auto px-6 pt-40 pb-24">
           <div className="h-10 w-40 bg-stone-200 rounded animate-pulse mb-8" />
           <div className="h-72 bg-white rounded-2xl border border-stone-200 animate-pulse" />
         </div>
-        <Footer />
-      </div>
+      </PageLayout>
     )
   }
 
-  if (error || !job) {
-    return (
-      <div className="min-h-screen bg-stone-50">
-        <Navigation />
-        <div className="max-w-2xl mx-auto px-6 pt-40 pb-24 text-center">
-          <h1 className="text-3xl font-bold text-stone-900 mb-4">Role not found</h1>
-          <p className="text-stone-600 mb-8">
-            {error || 'This opening may have been filled or removed.'}
-          </p>
-          <Link to="/careers" className="text-[#ed8416] font-semibold hover:text-[#c96d12]">
-            ← Back to careers
-          </Link>
-        </div>
-        <Footer />
-      </div>
-    )
-  }
+  if (error || !job) return <NotFound kind="job" error={error} />
 
   const descriptionParagraphs = job.description
     .split(/\n\s*\n/)
@@ -87,9 +69,7 @@ export default function CareerJob() {
     .filter(Boolean)
 
   return (
-    <div className="min-h-screen bg-stone-50">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-stone-50">
       <article className="pt-28 pb-20 md:pt-32 md:pb-24">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <motion.div
@@ -99,7 +79,7 @@ export default function CareerJob() {
           >
             <Link
               to="/careers"
-              className="inline-flex items-center gap-2 text-sm font-medium text-stone-500 hover:text-[#ed8416] mb-8 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-stone-500 hover:text-[#B05600] mb-8 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               All openings
@@ -108,7 +88,7 @@ export default function CareerJob() {
             <div className="bg-white rounded-2xl border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
               <header className="px-8 md:px-10 pt-10 md:pt-12 pb-8 border-b border-stone-100">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#ed8416] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-100">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#B05600] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-100">
                     <Hash className="w-3.5 h-3.5" />
                     {job.id}
                   </span>
@@ -183,8 +163,6 @@ export default function CareerJob() {
           </motion.div>
         </div>
       </article>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }
