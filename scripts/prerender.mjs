@@ -14,6 +14,6 @@ for (const { path, head, html } of documents) {
   if (!output.includes(head) || !output.includes(html)) throw Error('Prerender template mismatch')
   await writeFile(file, output)
 }
-const entries = documents.map(doc => doc.entry).join('\n')
+const entries = documents.map(doc => doc.entry).filter(Boolean).join('\n')
 await writeFile('dist/sitemap.xml', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>')
-console.log('Generated metadata for', documents.length, 'routes. Careers stays live.')
+console.log('Generated metadata for', documents.length - 1, 'routes. Careers stays live.')

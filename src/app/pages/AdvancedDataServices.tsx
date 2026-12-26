@@ -4,8 +4,7 @@ import { blogPosts } from '../data/blog'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Database, Server, Cog, CheckCircle, ChevronDown } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 
 type ServiceDetail = {
   title: string
@@ -197,9 +196,7 @@ export default function AdvancedDataServices() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-24 bg-gradient-to-br from-[#ed8416] to-[#7a3f08] overflow-hidden">
         <div
@@ -217,7 +214,7 @@ export default function AdvancedDataServices() {
             <span className="inline-block bg-white/15 border border-white/20 text-white text-sm font-semibold px-5 py-1.5 rounded-full mb-7 uppercase tracking-widest backdrop-blur-sm">
               Complex Data, Simplified
             </span>
-            <h1 className="text-5xl md:text-7xl font-black mb-6 leading-[1.05] tracking-tight">
+            <h1 className="page-heading text-white mb-6">
               Advanced Data Services
             </h1>
             <p className="text-white/75 text-xl max-w-2xl mx-auto leading-relaxed">
@@ -268,7 +265,7 @@ export default function AdvancedDataServices() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12 md:mb-16"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ed8416] mb-3">What we deliver</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B05600] mb-3">What we deliver</p>
             <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">Database Services</h2>
             <div className="flex items-center justify-center gap-3 text-sm text-gray-600 font-medium">
               <span>Design</span>
@@ -352,7 +349,7 @@ export default function AdvancedDataServices() {
 
                       {/* Panel label */}
                       <div className="px-6 py-3 border-b border-gray-100 bg-white flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#ed8416]">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B05600]">
                           Capabilities
                         </span>
                         <span className="text-[10px] text-gray-400 font-medium">
@@ -385,7 +382,7 @@ export default function AdvancedDataServices() {
                                 </span>
                                 <ChevronDown
                                   className={`w-4 h-4 shrink-0 transition-all duration-200 ${
-                                    isOpen ? 'rotate-180 text-[#ed8416]' : 'text-gray-300'
+                                    isOpen ? 'rotate-180 text-[#B05600]' : 'text-gray-300'
                                   }`}
                                 />
                               </button>
@@ -409,7 +406,7 @@ export default function AdvancedDataServices() {
                                   </ul>
                                   {/* Outcome box */}
                                   <div className="mb-5 flex items-start gap-3 bg-white border border-orange-200/60 rounded-xl px-4 py-3 shadow-[0_1px_4px_rgba(237,132,22,0.07)]">
-                                    <span className="text-[#ed8416] font-bold text-sm mt-0.5">→</span>
+                                    <span className="text-[#B05600] font-bold text-sm mt-0.5">→</span>
                                     <p className="text-sm text-gray-700 leading-relaxed">
                                       <span className="font-semibold text-gray-900">Outcome: </span>
                                       {detail.outcome}
@@ -476,8 +473,6 @@ export default function AdvancedDataServices() {
           </motion.div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

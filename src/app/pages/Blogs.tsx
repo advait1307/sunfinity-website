@@ -1,15 +1,12 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 import { blogPosts } from '../data/blog'
 
 export default function Blogs() {
   return (
-    <div className="min-h-screen bg-[#f4f4f2]">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-[#f4f4f2]">
       <section className="relative pt-32 pb-16 md:pb-20 bg-gradient-to-br from-[#ed8416] to-[#9d5710] overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
@@ -28,7 +25,7 @@ export default function Blogs() {
             <span className="inline-block bg-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-5 uppercase tracking-widest">
               Data Engineering Blog
             </span>
-            <h1 className="text-4xl md:text-6xl font-black mb-5 leading-tight">Blog</h1>
+            <h1 className="page-heading text-white mb-6">Blog</h1>
             <p className="text-white/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
               Deep dives on new technologies and practices in data engineering, security, and data platforms
             </p>
@@ -94,8 +91,6 @@ export default function Blogs() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

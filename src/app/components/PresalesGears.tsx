@@ -59,7 +59,7 @@ function gearPath(cx: number, cy: number, R: number, r: number, teeth: number): 
   )
 }
 
-const FONT = '"Segoe UI", system-ui, -apple-system, Arial, sans-serif'
+const FONT = '"Inter", system-ui, sans-serif'
 
 type PresalesGearsProps = {
   width?: string

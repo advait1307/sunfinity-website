@@ -1,7 +1,6 @@
 import SiteImage from '../components/SiteImage'
 import { motion } from 'framer-motion'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 
 const team = [
   {
@@ -26,9 +25,7 @@ const team = [
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#ed8416] to-[#9d5710] overflow-hidden">
         <div
@@ -48,7 +45,7 @@ export default function About() {
             <span className="inline-block bg-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
               Who We Are
             </span>
-            <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
+            <h1 className="page-heading text-white mb-6">
               About Sunfinity
             </h1>
             <p className="text-white/80 text-xl max-w-3xl mx-auto leading-relaxed">
@@ -98,10 +95,10 @@ export default function About() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-center justify-between p-5 rounded-xl bg-orange-50 border border-orange-100"
+                  className="flex items-center justify-between gap-4 p-5 rounded-xl bg-orange-50 border border-orange-100"
                 >
                   <span className="text-gray-600 font-medium">{stat.label}</span>
-                  <span className="text-[#ed8416] font-bold text-lg">{stat.value}</span>
+                  <span className="text-[#994900] font-bold text-lg text-right">{stat.value}</span>
                 </div>
               ))}
             </motion.div>
@@ -149,7 +146,7 @@ export default function About() {
                 </a>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-1">{member.name}</h3>
-                  <p className="text-[#ed8416] font-medium text-sm mb-4">{member.title}</p>
+                  <p className="text-[#B05600] font-medium text-sm mb-4">{member.title}</p>
                   <p className="text-gray-600 text-sm leading-relaxed">{member.description}</p>
                 </div>
               </motion.div>
@@ -157,8 +154,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { ClipboardCheck, Rocket, Users, Cloud, CheckCircle, Briefcase } from 'lucide-react'
-import Navigation from '../components/Navigation'
-import Footer from '../components/Footer'
+import PageLayout from '../components/PageLayout'
 
 const offerings = [
   {
@@ -35,9 +34,7 @@ const expertise = ['Sales Cloud', 'Service Cloud', 'Tableau Platform', 'Agentfor
 
 export default function SalesforceConsulting() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-
+    <PageLayout className="min-h-screen bg-white">
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#ed8416] to-[#9d5710] overflow-hidden">
         <div
@@ -57,7 +54,7 @@ export default function SalesforceConsulting() {
             <span className="inline-block bg-white/20 text-sm font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
               Complex CRM, Simplified
             </span>
-            <h1 className="text-5xl md:text-6xl font-black mb-6">
+            <h1 className="page-heading text-white mb-6">
               Salesforce Consulting & Implementation
             </h1>
             <p className="text-white/80 text-xl max-w-3xl mx-auto">
@@ -99,13 +96,13 @@ export default function SalesforceConsulting() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 pt-2">
+              <div className="grid grid-cols-3 gap-2 lg:gap-4 pt-2">
                 {[
                   { label: 'BFSI', icon: '🏦' },
                   { label: 'ITES', icon: '💼' },
                   { label: 'Manufacturing', icon: '🏭' },
                 ].map((item) => (
-                  <div key={item.label} className="text-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                  <div key={item.label} className="text-center px-1 py-4 [overflow-wrap:anywhere] bg-gray-50 rounded-xl border border-gray-100">
                     <div className="text-2xl mb-2">{item.icon}</div>
                     <p className="text-xs font-semibold text-gray-600">{item.label}</p>
                   </div>
@@ -120,7 +117,7 @@ export default function SalesforceConsulting() {
               transition={{ duration: 0.6 }}
             >
               <div className="bg-gradient-to-br from-[#ed8416] to-[#9d5710] rounded-3xl p-1 shadow-2xl">
-                <div className="bg-white rounded-[22px] p-10">
+                <div className="bg-white rounded-[22px] p-5 lg:p-10">
                   <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Our Approach</h3>
                   <div className="space-y-5">
                     {[
@@ -238,8 +235,6 @@ export default function SalesforceConsulting() {
           </motion.div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </PageLayout>
   )
 }
