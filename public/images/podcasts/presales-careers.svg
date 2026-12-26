@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Careers in Presales with Abhijit Potnis</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="56" y="95" font-size="18" letter-spacing="3">PRESALES PODCAST</text>
+    <text x="55" y="397" font-size="30" letter-spacing="-0.6">with Abhijit Potnis</text>
+    <g font-size="79" letter-spacing="-4.6">
+      <text x="49" y="236">Careers in</text>
+      <text x="49" y="314">Presales</text>
+    </g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M59 344Q168 322 360 337Q179 331 110 350" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- Climbing a stepped path to a summit flag -->
+      <path fill="#fffdf7" d="M399 460L401 406H512V343H607V279H699V214H808V461Z"/>
+      <path fill="#ff922c" d="M699 213L699 278H607V343H512V405H401V421H530V361H625V296H717V232H801V213Z"/>
+      <path d="M727 212L722 57"/>
+      <path fill="#ff922c" d="M724 69Q757 82 786 49L785 118Q763 143 726 137Z"/>
+      <path stroke="#f38119" d="M687 93L661 86M695 65L677 45M693 124L667 134"/>
+      <path fill="#20201f" d="M503 268L555 263L597 268Q614 271 611 291L601 340L576 340L577 301L550 308L530 355L483 381L469 362L504 328Z"/>
+      <path fill="#fffdf7" d="M467 360L483 381L470 395Q457 385 445 351Q459 344 467 360ZM576 330L600 331L624 342H575Z"/>
+      <path fill="#fffdf7" d="M513 191L527 160Q505 128 534 107Q566 81 582 126L594 143L581 146Q579 166 558 163L551 193Z"/>
+      <path fill="#20201f" d="M523 161Q489 164 496 138Q465 122 489 100Q483 70 515 81Q526 56 554 81Q587 75 581 112L554 117L545 140Q530 125 526 139Q521 148 534 151Z"/>
+      <path d="M571 130L570 133M570 151L579 151"/>
+      <path fill="#ff922c" d="M505 274L493 227L464 255L437 232Q463 189 514 176L550 180L581 208L619 168L641 191Q618 236 581 246L564 239L561 267Z"/>
+      <path fill="#fffdf7" d="M619 168Q620 141 629 150L634 157L646 137Q660 129 652 155Q670 166 641 190ZM439 235Q412 243 423 258L443 272Q456 273 461 254Z"/>
+      <path d="M512 178Q527 206 550 180M493 227L506 214M564 239L549 224M457 229L470 239M617 184L627 193"/>
+      <path stroke="#f38119" d="M413 297L445 291M428 320L461 313"/>
+      <path d="M730 430L777 384M741 400L778 363M754 431L780 405"/>
+    </g>
+  </g>
+</svg>

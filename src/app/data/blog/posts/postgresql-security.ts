@@ -5,6 +5,7 @@ import type { BlogPost } from '../types'
  * Add or reorder `blocks` to match future PDF revisions.
  */
 export const postgresqlSecurityPost: BlogPost = {
+  cover: '/images/blog/postgresql-security.svg',
   slug: 'postgresql-security-regulated-industries',
   title:
     'PostgreSQL security hardening for regulated industries: row-level security, audit logging, and encryption at rest',

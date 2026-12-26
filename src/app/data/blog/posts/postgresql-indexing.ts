@@ -5,6 +5,7 @@ import type { BlogPost } from '../types'
  * To edit: adjust `blocks` below — order matters.
  */
 export const postgresqlIndexingPost: BlogPost = {
+  cover: '/images/blog/postgresql-indexing.svg',
   slug: 'postgresql-query-performance-indexing',
   title: 'Why your PostgreSQL queries are slow — and how to fix them with the right indexes',
   excerpt:

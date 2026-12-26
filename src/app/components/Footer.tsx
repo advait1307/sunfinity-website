@@ -1,3 +1,5 @@
+import { serviceLinks } from '../data/serviceLinks'
+import SiteImage from './SiteImage'
 import { Link } from 'react-router-dom'
 import { Mail, Phone, Linkedin, MapPin } from 'lucide-react'
 
@@ -10,13 +12,6 @@ const quickLinks = [
   { to: '/careers', label: 'Careers' },
 ]
 
-const serviceLinks = [
-  { to: '/advanced-data-services', label: 'Advanced Data Services' },
-  { to: '/upskilling-services', label: 'UpSkilling Services' },
-  { to: '/business-intelligence-and-analytics', label: 'BI & Analytics' },
-  { to: '/salesforce-consulting', label: 'Salesforce Consulting' },
-]
-
 export default function Footer() {
   return (
     <footer className="bg-gray-950 text-white">
@@ -25,7 +20,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block mb-2">
             <div className="h-30 overflow-hidden">  {/* controls how much from top is visible */}
-            <img
+            <SiteImage
               src="/images/sunfinity-logo-footer.png"
               alt="Sunfinity Technology Solutions"
               className="w-auto object-cover object-top" 
@@ -48,11 +43,11 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Explore</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Explore</h3>
             <ul className="space-y-2.5">
               {quickLinks.map(({ to, label }) => (
                 <li key={to}>
-                  <Link to={to} className="text-sm text-gray-300 hover:text-white transition-colors">
+                  <Link to={to} className="inline-block min-h-6 text-sm text-gray-300 hover:text-white transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -61,12 +56,12 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Services</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Services</h3>
             <ul className="space-y-2.5">
-              {serviceLinks.map(({ to, label }) => (
+              {serviceLinks.map(({ to, label, shortLabel }) => (
                 <li key={to}>
-                  <Link to={to} className="text-sm text-gray-300 hover:text-white transition-colors">
-                    {label}
+                  <Link to={to} className="inline-block min-h-6 text-sm text-gray-300 hover:text-white transition-colors">
+                    {shortLabel ?? label}
                   </Link>
                 </li>
               ))}
@@ -74,7 +69,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Contact</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Contact</h3>
             <ul className="space-y-4 text-sm text-gray-400">
               <li className="flex gap-3">
                 <MapPin className="w-4 h-4 text-[#ed8416] shrink-0 mt-0.5" />
@@ -95,12 +90,12 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-gray-500 uppercase tracking-wider font-semibold mb-2">Presence</p>
+            <p className="mt-6 text-xs text-gray-400 uppercase tracking-wider font-semibold mb-2">Presence</p>
             <p className="text-sm text-gray-400">Mumbai · New Delhi · Pune</p>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-400 text-sm">
           <p>© {new Date().getFullYear()} Sunfinity Technology Solutions. All rights reserved.</p>
           <Link to="/careers" className="text-[#ed8416] hover:text-orange-400 font-medium transition-colors">
             We are hiring →

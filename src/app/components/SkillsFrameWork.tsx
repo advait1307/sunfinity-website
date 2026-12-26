@@ -1,12 +1,14 @@
-import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { GraduationCap, TrendingUp, Target } from 'lucide-react'
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const tiers = [
   {
     id: "fundamentals",
     label: "Fundamentals",
     level: 1,
-    color: "#ed8416",
+    color: "#B05600",
     icon: GraduationCap,
     audience: ["First time SE", "CSM", "Freshers", "Partners"],
     courses: [
@@ -19,7 +21,7 @@ const tiers = [
     id: "applied",
     label: "Applied Skills",
     level: 2,
-    color: "#c96d12",
+    color: "#a35000",
     icon: TrendingUp,
     audience: ["Experienced SE's", "SE Managers", "Inside teams", "Partners"],
     courses: [
@@ -54,7 +56,7 @@ export default function SESkillsFramework() {
   const cardsGridRef = useRef<HTMLDivElement>(null)
   const [cardColumns, setCardColumns] = useState(3);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const el = cardsGridRef.current;
     if (!el) return;
     const minCol = 260;
@@ -85,7 +87,7 @@ export default function SESkillsFramework() {
 
       {/* Header */}
       <div style={{ textAlign: "center", marginBottom: "48px" }}>
-        <p style={{ color: "#ed8416", fontSize: "12px", fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", margin: "0 0 10px" }}>
+        <p style={{ color: "#B05600", fontSize: "12px", fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", margin: "0 0 10px" }}>
           Upskilling Pathways
         </p>
         <h2 style={{ fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 700, margin: "0 0 10px" }}>
@@ -165,7 +167,7 @@ export default function SESkillsFramework() {
                   </span>
                 </div>
                 <h3 style={{ color: "#fff", fontSize: 18, fontWeight: 700, margin: "0 0 18px" }}>{tier.label}</h3>
-                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", margin: "0 0 10px" }}>Courses</p>
+                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "2px", textTransform: "uppercase", color: "#fff", margin: "0 0 10px" }}>Courses</p>
                 {tier.courses.map((course, j) => (
                   <div key={j} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "8px 0", borderBottom: j < tier.courses.length - 1 ? "0.5px solid rgba(255,255,255,0.15)" : "none", fontSize: 14 }}>
                     <span style={{ width: 6, height: 6, borderRadius: "50%", background: "rgba(255,255,255,0.6)", flexShrink: 0, marginTop: 6 }} />

@@ -55,7 +55,7 @@ export default function StaffingServices() {
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
@@ -71,7 +71,7 @@ export default function StaffingServices() {
       </section>
 
       {/* Intro */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -81,7 +81,7 @@ export default function StaffingServices() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">The Right People, Right Now</span>
+              <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">The Right People, Right Now</span>
               <h2 className="text-4xl font-bold text-gray-900">
                 Elite talent for an AI-transformed workplace
               </h2>
@@ -133,7 +133,7 @@ export default function StaffingServices() {
                       { step: '04', title: 'Seamless Onboarding', desc: 'HR compliance, contracts, and smooth deployment.' },
                     ].map((item) => (
                       <div key={item.step} className="flex items-start gap-4">
-                        <span className="text-3xl font-black text-[#ed8416] opacity-30 leading-none">{item.step}</span>
+                        <span className="text-3xl font-black text-[#B05600] leading-none">{item.step}</span>
                         <div>
                           <p className="font-semibold text-gray-900">{item.title}</p>
                           <p className="text-gray-500 text-sm">{item.desc}</p>
@@ -242,7 +242,7 @@ export default function StaffingServices() {
             </p>
             <a
               href="mailto:sales@sunfinity.tech"
-              className="inline-flex items-center gap-2 bg-white text-[#ed8416] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 bg-white text-[#B05600] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
             >
               Contact Us
             </a>

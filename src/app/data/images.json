@@ -1,0 +1,113 @@
+{
+  "/images/advanced-data-services.jpg": {
+    "height": 1080,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/advanced-data-services.webp",
+    "srcSet": "/images/advanced-data-services-540.webp 540w, /images/advanced-data-services.webp 776w",
+    "width": 776
+  },
+  "/images/advanced-managed-services.jpg": {
+    "height": 674,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/advanced-managed-services.webp",
+    "srcSet": "/images/advanced-managed-services-540.webp 540w, /images/advanced-managed-services.webp 1000w",
+    "width": 1000
+  },
+  "/images/business-intelligence.jpg": {
+    "height": 467,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/business-intelligence.webp",
+    "srcSet": "/images/business-intelligence-540.webp 540w, /images/business-intelligence.webp 700w",
+    "width": 700
+  },
+  "/images/cloudera-logo.png": {
+    "height": 301,
+    "src": "/images/cloudera-logo.webp",
+    "width": 640
+  },
+  "/images/database-consulting.jpg": {
+    "height": 720,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/database-consulting.webp",
+    "srcSet": "/images/database-consulting-540.webp 540w, /images/database-consulting.webp 1080w",
+    "width": 1080
+  },
+  "/images/edb-postgres.png": {
+    "height": 640,
+    "src": "/images/edb-postgres.webp",
+    "width": 640
+  },
+  "/images/elastic-logo.png": {
+    "height": 256,
+    "src": "/images/elastic-logo.webp",
+    "width": 512
+  },
+  "/images/hero-bg.jpg": {
+    "height": 1960,
+    "src": "/images/hero-bg.jpg",
+    "width": 3536
+  },
+  "/images/implementation.jpg": {
+    "height": 720,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/implementation.webp",
+    "srcSet": "/images/implementation-540.webp 540w, /images/implementation.webp 1080w",
+    "width": 1080
+  },
+  "/images/managed-services.jpg": {
+    "height": 1080,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/managed-services.webp",
+    "srcSet": "/images/managed-services-540.webp 540w, /images/managed-services.webp 720w",
+    "width": 720
+  },
+  "/images/mastering-technical-sales-photo.jpeg": {
+    "height": 694,
+    "src": "/images/mastering-technical-sales-photo.webp",
+    "width": 451
+  },
+  "/images/salesforce-logo.png": {
+    "height": 672,
+    "src": "/images/salesforce-logo.webp",
+    "width": 960
+  },
+  "/images/sunfinity-logo-footer.png": {
+    "height": 640,
+    "src": "/images/sunfinity-logo-footer.webp",
+    "width": 640
+  },
+  "/images/sunfinity-logo-main-header.png": {
+    "height": 640,
+    "src": "/images/sunfinity-logo-main-header.webp",
+    "width": 640
+  },
+  "/images/sunfinity-logo-main.png": {
+    "height": 640,
+    "src": "/images/sunfinity-logo-main.webp",
+    "width": 640
+  },
+  "/images/team-ajay.jpg": {
+    "height": 1080,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/team-ajay.webp",
+    "srcSet": "/images/team-ajay-540.webp 540w, /images/team-ajay.webp 810w",
+    "width": 810
+  },
+  "/images/team-anshuman.jpg": {
+    "height": 370,
+    "src": "/images/team-anshuman.webp",
+    "width": 452
+  },
+  "/images/visualisation.jpg": {
+    "height": 360,
+    "sizes": "(min-width: 1024px) 540px, 100vw",
+    "src": "/images/visualisation.webp",
+    "srcSet": "/images/visualisation-540.webp 540w, /images/visualisation.webp 576w",
+    "width": 576
+  },
+  "/images/yugabyte-logo.png": {
+    "height": 220,
+    "src": "/images/yugabyte-logo.webp",
+    "width": 400
+  }
+}

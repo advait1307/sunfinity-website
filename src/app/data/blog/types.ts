@@ -20,6 +20,7 @@ export type BlogBlock =
 
 export type BlogPost = {
   slug: string
+  cover?: string
   title: string
   excerpt: string
   date: string

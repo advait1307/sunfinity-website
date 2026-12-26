@@ -17,11 +17,13 @@ import CareerJob from './app/pages/CareerJob'
 import Podcasts from './app/pages/Podcasts'
 
 function RouteEffects() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   return createPortal(<Metadata path={pathname} />, document.head)
 }

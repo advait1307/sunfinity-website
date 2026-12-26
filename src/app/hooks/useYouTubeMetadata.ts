@@ -6,17 +6,18 @@ import {
   type YouTubeOEmbed,
 } from '../lib/youtube'
 
-export function useYouTubeMetadata(youtubeUrl: string) {
+export function useYouTubeMetadata(youtubeUrl: string, hasLocalMetadata = false) {
   const videoId = extractYouTubeVideoId(youtubeUrl)
   const [metadata, setMetadata] = useState<YouTubeOEmbed | null>(() =>
     videoId
       ? { title: '', thumbnailUrl: getYouTubeThumbnailUrl(videoId) }
       : null
   )
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!hasLocalMetadata)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    if (hasLocalMetadata) return
     let cancelled = false
 
     async function load() {
@@ -50,7 +51,7 @@ export function useYouTubeMetadata(youtubeUrl: string) {
     return () => {
       cancelled = true
     }
-  }, [youtubeUrl, videoId])
+  }, [youtubeUrl, videoId, hasLocalMetadata])
 
   return { metadata, loading, error, videoId }
 }

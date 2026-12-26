@@ -1,3 +1,5 @@
+import { serviceLinks } from '../data/serviceLinks'
+import SiteImage from './SiteImage'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown } from 'lucide-react'
@@ -9,7 +11,7 @@ export default function Navigation() {
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/'
-    if (path === '/blogs') return location.pathname.startsWith('/blogs')
+    if (path === '/blogs' || path === '/careers') return location.pathname.startsWith(path)
     return location.pathname === path
   }
 
@@ -19,12 +21,19 @@ export default function Navigation() {
     }`
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <nav
+      onKeyDown={event => {
+        if (event.key === 'Escape' && mobileOpen) {
+          setMobileOpen(false)
+          event.currentTarget.querySelector<HTMLButtonElement>('#mobile-toggle')?.focus()
+        }
+      }}
+      className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-[80px]">
           {/* Logo */}
           <Link to="/" className="flex items-center py-1">
-            <img
+            <SiteImage priority
               src="/images/sunfinity-logo-main.png"
               alt="Sunfinity Technology Solutions"
               className="h-20 md:h-24 w-auto object-contain"
@@ -33,52 +42,50 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
             <Link to="/" className={linkClass('/')}>Home</Link>
             <Link to="/about" className={linkClass('/about')}>About</Link>
             <div
               className="relative group"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false)
+              }}
+              onKeyDown={event => {
+                if (event.key === 'Escape') {
+                  setServicesOpen(false)
+                  event.currentTarget.querySelector('button')?.focus()
+                }
+              }}
+              onPointerEnter={event => { if (event.pointerType === 'mouse') setServicesOpen(true) }}
+              onMouseLeave={event => {
+                if (!event.currentTarget.contains(document.activeElement)) setServicesOpen(false)
+              }}
             >
-              <button className="flex items-center gap-1 text-gray-700 hover:text-[#ed8416] font-medium transition-colors">
+              <button
+                aria-expanded={servicesOpen}
+                aria-controls="service-links"
+                onClick={event => {
+                  const mouseClick = event.detail > 0 && window.matchMedia('(hover: hover)').matches
+                  setServicesOpen(mouseClick || !servicesOpen)
+                }}
+                className="flex items-center gap-1 text-gray-700 hover:text-[#ed8416] font-medium transition-colors">
                 Services <ChevronDown className="w-4 h-4" />
               </button>
-              {servicesOpen && (
-                <div className="absolute top-full left-0 z-50 w-64 pt-2">
-                  {/* pt-2: padding is hit-testable; mt-* margin created a dead zone and fired mouseLeave */}
-                  <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-2">
+              <div id="service-links" hidden={!servicesOpen} className="absolute top-full left-0 z-50 w-64 pt-2">
+                {/* pt-2: padding is hit-testable; mt-* margin created a dead zone and fired mouseLeave */}
+                <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-2">
+                  {serviceLinks.map(({ to, label }) => (
                     <Link
-                      to="/advanced-data-services"
+                      key={to}
+                      to={to}
                       className="block px-5 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-[#ed8416] transition-colors"
                       onClick={() => setServicesOpen(false)}
                     >
-                      Advanced Data Services
+                      {label}
                     </Link>
-                    <Link
-                      to="/business-intelligence-and-analytics"
-                      className="block px-5 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-[#ed8416] transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      Business Intelligence & Analytics
-                    </Link>
-                    <Link
-                      to="/upskilling-services"
-                      className="block px-5 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-[#ed8416] transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      UpSkilling Services
-                    </Link>
-                    <Link
-                      to="/salesforce-consulting"
-                      className="block px-5 py-2.5 text-gray-700 hover:bg-orange-50 hover:text-[#ed8416] transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      Salesforce Consulting & Implementation
-                    </Link>
-                  </div>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
             <Link to="/partnerships" className={linkClass('/partnerships')}>Partnerships</Link>
             <Link to="/blogs" className={linkClass('/blogs')}>Blog</Link>
@@ -94,7 +101,10 @@ export default function Navigation() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden p-2 text-gray-700"
+            id="mobile-toggle"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            className="lg:hidden p-2 text-gray-700"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -103,19 +113,15 @@ export default function Navigation() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100 space-y-1">
+          <div className="lg:hidden max-h-[calc(100dvh-80px)] overflow-y-auto py-4 border-t border-gray-100 space-y-1">
             {[
               { to: '/', label: 'Home' },
               { to: '/about', label: 'About' },
               { to: '/partnerships', label: 'Partnerships' },
               { to: '/blogs', label: 'Blog' },
               { to: '/podcasts', label: 'Podcasts' },
+              ...serviceLinks,
               { to: '/careers', label: 'Careers' },
-              { to: '/advanced-data-services', label: 'Advanced Data Services' },
-              { to: '/upskilling-services', label: 'UpSkilling Services' },
-              { to: '/salesforce-consulting', label: 'Salesforce Consulting & Implementation' },
-              { to: '/business-intelligence-and-analytics', label: 'Business Intelligence & Analytics' },
-              { to: '/staffing-services', label: 'Staffing Services' },
             ].map(({ to, label }) => (
               <Link
                 key={to}

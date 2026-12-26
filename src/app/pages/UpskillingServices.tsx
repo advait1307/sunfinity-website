@@ -38,7 +38,7 @@ export default function UpskillingServices() {
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
@@ -52,9 +52,9 @@ export default function UpskillingServices() {
       </section>
 
       {/* The Force Multiplier */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -70,7 +70,7 @@ export default function UpskillingServices() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">The Force Multiplier</span>
+              <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">The Force Multiplier</span>
               <h2 className="text-4xl font-bold text-gray-900">
                 Where Technical Excellence Meets Human Connection
               </h2>
@@ -81,13 +81,13 @@ export default function UpskillingServices() {
                 The team may be able to architect a complex hybrid cloud solution or a data management ecosystem, but the success of the deal is often based on how that solution is communicated, contextualized, and connected to the buyer's pain points.
               </p>
 
-              {/* Stats */}
+              <h3 className="font-semibold text-gray-900">Two questions to try on your next discovery call</h3>
               <div className="space-y-4">
                 <div className="bg-orange-50 p-5 rounded-xl border-l-4 border-[#ed8416]">
                   <div className="flex items-start gap-3">
                     <Quote className="w-5 h-5 text-[#ed8416] shrink-0 mt-0.5" />
                     <p className="text-gray-700 text-sm font-medium">
-                      Organizations that prioritize soft skills see a <strong className="text-[#ed8416]">26% increase in revenue growth</strong> compared to those that do not.
+                      “Which part of your current process takes the most time, and who feels that delay?”
                     </p>
                   </div>
                 </div>
@@ -95,7 +95,7 @@ export default function UpskillingServices() {
                   <div className="flex items-start gap-3">
                     <Quote className="w-5 h-5 text-[#ed8416] shrink-0 mt-0.5" />
                     <p className="text-gray-700 text-sm font-medium">
-                      <strong className="text-[#ed8416]">85% of job success</strong> comes from well-developed soft skills — communication, empathy, negotiation.
+                      “What would your team need to see in a demo to know this solves the problem?”
                     </p>
                   </div>
                 </div>
@@ -106,9 +106,9 @@ export default function UpskillingServices() {
       </section>
 
       {/* SIQ Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -116,7 +116,7 @@ export default function UpskillingServices() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">Our Methodology</span>
+              <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">Our Methodology</span>
               <h2 className="text-4xl font-bold text-gray-900">
                 Sellers' Interpersonal Quotient (SIQ)
               </h2>
@@ -178,7 +178,7 @@ export default function UpskillingServices() {
           </p>
           <a
             href="mailto:sales@sunfinity.tech"
-            className="inline-flex items-center gap-2 bg-white text-[#ed8416] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
+            className="inline-flex items-center gap-2 bg-white text-[#B05600] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
           >
             Reach Out for a Free Skill Assessment
           </a>

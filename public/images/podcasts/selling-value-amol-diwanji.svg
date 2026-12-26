@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Selling Value with Amol Diwanji</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="56" y="95" font-size="18" letter-spacing="3">PRESALES PODCAST</text>
+    <text x="55" y="397" font-size="30" letter-spacing="-0.6">with Amol Diwanji</text>
+    <g font-size="104" letter-spacing="-6">
+      <text x="49" y="217">Selling</text>
+      <text x="49" y="314">Value</text>
+    </g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M59 344Q168 322 311 337Q179 331 110 350" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- Speech balloon and a faceted gem -->
+      <path fill="#fffdf7" d="M505 137C455 94 506 36 602 37C701 37 741 102 675 142L687 174L643 151Q594 164 550 151L500 177Z"/>
+      <path fill="#ff922c" d="M545 89L567 65L621 66L643 90L594 136Z"/>
+      <path stroke-width="3.5" d="M546 89L642 90M594 135L574 89L592 66L614 89L594 135M566 66L574 89M622 67L614 89"/>
+      <path d="M462 105L440 96M471 78L456 58M725 84L744 68M731 109L756 105"/>
+      <!-- Speaker -->
+      <path fill="#fffdf7" d="M439 369L451 300C407 222 485 181 514 232L538 269L519 273Q523 321 484 313L477 365Z"/>
+      <path fill="#20201f" d="M450 303Q420 314 404 291Q376 287 386 263Q359 234 393 224Q389 193 425 199Q439 167 469 195Q501 172 518 199Q544 204 527 226Q501 238 482 221L465 266Q444 248 439 268Q434 284 456 285Z"/>
+      <path d="M496 238L507 237M504 251L505 255M518 285Q502 290 494 280M445 270L451 274"/>
+      <path fill="#ff922c" d="M341 462Q345 383 427 347L437 330Q454 348 485 342L488 359Q537 381 549 462Z"/>
+      <path d="M427 347Q452 365 488 359M394 406L387 451"/>
+      <!-- Listener -->
+      <path fill="#20201f" d="M652 242Q650 184 714 196Q774 198 768 289Q766 323 800 336L811 406L656 369Z"/>
+      <path fill="#fffdf7" d="M699 346L695 310Q656 328 648 281L631 280L653 238Q673 235 686 215Q693 244 713 257Q735 235 741 258Q746 277 722 281L739 336L717 383Z"/>
+      <path d="M661 245L672 241M666 257L665 261M653 294Q667 295 674 283M729 258L723 265"/>
+      <circle fill="#ff922c" cx="725" cy="284" r="10"/>
+      <path fill="#fffdf7" d="M608 461Q623 371 695 342L709 366L738 328Q794 339 825 405L820 462Z"/>
+      <path d="M675 353L689 387L709 366L740 382L756 336M762 403L749 453"/>
+      <path stroke-width="4" d="M620 421L656 452M632 396L694 451M646 378L731 452M663 363L676 375M709 397L747 431M740 397L753 408M772 368L805 399M773 400L804 431"/>
+      <path stroke="#f38119" stroke-width="6" d="M560 255L575 237M564 275L589 273M558 294L574 311"/>
+    </g>
+  </g>
+</svg>
