@@ -7,7 +7,8 @@
   [build.environment]
     SECRETS_SCAN_OMIT_KEYS = "VITE_SANITY_PROJECT_ID,VITE_SANITY_DATASET"
 
-[[redirects]]
-  from = "/*"
-  to = "/spa.html"
-  status = 200
+# Only Vite's content-hashed assets can be cached indefinitely.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

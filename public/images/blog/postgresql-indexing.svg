@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Faster queries with PostgreSQL indexes</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="55" y="88" font-size="18" letter-spacing="3">DATA ENGINEERING</text>
+    <g font-size="98" letter-spacing="-5">
+      <text x="48" y="209">Faster</text>
+      <text x="48" y="301">Queries</text>
+    </g>
+    <text x="54" y="392" font-size="30" letter-spacing="-.7">PostgreSQL indexing</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M56 332Q195 310 386 325Q219 320 109 338" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- A database engine on wheels -->
+      <path d="M476 370L763 368M451 370H430M537 392H687M706 392H733"/>
+      <path fill="#fffdf7" d="M516 152L513 304C510 368 740 360 743 304L746 150Z"/>
+      <path fill="#ff922c" d="M515 200C518 258 746 251 745 199L744 256C741 313 514 314 514 257Z"/>
+      <path fill="#fffdf7" d="M516 152C516 85 750 89 746 150C742 212 516 214 516 152Z"/>
+      <path d="M539 150C548 120 680 114 716 142M704 207l18 -8M705 267l16 -8M686 322l26 -9"/>
+      <path stroke-width="8" d="M541 197l1 1M559 204l1 1M540 255l1 1M558 262l1 1"/>
+      <path fill="#20201f" d="M531 330C529 283 606 284 605 330C603 381 529 380 531 330ZM659 330C659 284 732 282 733 328C734 380 658 379 659 330Z"/>
+      <circle cx="568" cy="332" r="15" fill="#fffdf7"/>
+      <circle cx="696" cy="331" r="15" fill="#fffdf7"/>
+      <path stroke="#ff922c" d="M628 55L655 23M677 68L724 48M584 60L579 25"/>
+      <path d="M497 183L445 182M478 205L402 205M492 278L430 277M476 298L453 298"/>
+      <path fill="#ff922c" d="M498 231L431 235L469 176L456 217L499 211L441 264L462 232Z" stroke-width="3"/>
+      <path d="M606 225Q614 198 628 225M661 225Q670 198 679 225M629 252Q648 275 665 249"/>
+    </g>
+  </g>
+</svg>

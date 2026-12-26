@@ -30,3 +30,31 @@ body {
 .animate-ticker:hover {
   animation-play-state: paused;
 }
+
+:focus-visible {
+  outline: 3px solid #1d65ab;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-ticker { animation: none; }
+}
+
+/* Expand to the content height even at large text sizes. */
+.capability-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.capability-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.capability-panel.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .capability-panel { transition: grid-template-rows 250ms, visibility 250ms; }
+}

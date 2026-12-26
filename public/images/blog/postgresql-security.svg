@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Data security with PostgreSQL hardening</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="55" y="88" font-size="18" letter-spacing="3">DATA ENGINEERING</text>
+    <g font-size="94" letter-spacing="-5">
+      <text x="48" y="209">Data</text>
+      <text x="48" y="301">Security</text>
+    </g>
+    <text x="54" y="392" font-size="30" letter-spacing="-.7">PostgreSQL hardening</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M56 332Q195 310 397 325Q219 320 109 338" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- A lock standing guard over a database -->
+      <path d="M470 376L753 374M529 397L665 395M454 375H444"/>
+      <path fill="#fffdf7" d="M469 160L470 313C471 373 686 364 685 311L684 155Z"/>
+      <path fill="#ff922c" d="M469 160C468 98 684 96 684 155C685 215 470 219 469 160Z"/>
+      <path d="M492 154C509 128 619 128 650 149M470 211C471 269 687 265 685 207M471 263C470 320 684 317 685 262"/>
+      <path stroke-width="9" d="M492 202l1 1M510 210l1 1M492 255l1 1M511 262l1 1M493 308l1 1M512 315l1 1"/>
+      <path fill="#fffdf7" d="M610 236L608 173C609 93 724 89 725 170L726 236L701 236L699 171C698 126 633 127 634 174L636 236Z"/>
+      <path stroke="#ff922c" d="M607 92L589 64M653 76L656 38M705 82L732 55"/>
+      <path fill="#ff922c" d="M578 232Q579 216 599 216L740 211Q762 211 762 230L765 350Q765 372 744 373L600 375Q580 375 580 353Z"/>
+      <path fill="#20201f" d="M654 298C633 282 644 254 668 254C694 253 706 280 682 298L693 332L647 333Z"/>
+      <path d="M597 255L597 236L623 235M723 353L747 352L746 331M454 116L427 102M474 96L457 67"/>
+      <path fill="#fffdf7" d="M537 38Q540 65 561 68Q539 74 534 96Q531 73 509 69Q534 64 537 38Z"/>
+    </g>
+  </g>
+</svg>

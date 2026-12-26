@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">The SE Role Today with Rajesh Goel</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="56" y="95" font-size="18" letter-spacing="3">PRESALES PODCAST</text>
+    <text x="55" y="397" font-size="30" letter-spacing="-0.6">with Rajesh Goel</text>
+    <g font-size="74" letter-spacing="-4.3">
+      <text x="49" y="240">The SE</text>
+      <text x="49" y="314">Role Today</text>
+    </g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M59 344Q168 322 400 337Q179 331 110 350" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- An engineer turning an idea into a working prototype -->
+      <path fill="#ff922c" d="M488 165C487 140 454 132 460 92C468 31 560 34 565 96C568 131 534 147 535 165Z"/>
+      <path d="M492 178L534 175M499 190L525 188M507 164L494 109L511 122L529 108L518 164M448 59L434 45M504 27L502 10M569 46L582 29M588 96L609 94M437 106L416 110"/>
+      <path fill="#fffdf7" d="M681 292L685 259Q638 274 637 217L617 212L642 175Q645 120 703 128Q767 135 748 208L733 238L743 279L704 324Z"/>
+      <path fill="#20201f" d="M711 207L701 175Q696 156 666 164C614 175 604 117 649 122Q647 90 686 104C707 78 734 104 734 122Q773 115 771 155C805 171 777 211 771 207Q771 235 732 245L725 217Q752 196 730 188Q716 184 711 207Z"/>
+      <path d="M642 172L660 170M650 190L650 195M641 235Q661 236 665 222M685 259L700 251M721 204L729 198"/>
+      <circle cx="651" cy="192" r="21"/>
+      <path d="M672 188L708 182"/>
+      <path fill="#ff922c" d="M589 453L609 342Q621 301 678 277Q699 313 741 267Q802 286 813 355L822 453Z"/>
+      <path d="M666 285Q700 338 754 277M730 359L713 431M747 401L782 402"/>
+      <path fill="#fffdf7" d="M437 288L612 282Q622 281 626 294L671 419L749 419Q755 438 731 440L495 441Z"/>
+      <path d="M495 422L671 419M538 346L520 362L544 375M579 345L600 360L581 374M566 340L555 382"/>
+      <path stroke="#f38119" d="M515 240L508 220M546 245L563 215M567 258L591 248"/>
+    </g>
+  </g>
+</svg>

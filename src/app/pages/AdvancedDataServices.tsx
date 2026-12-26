@@ -1,3 +1,6 @@
+import SiteImage from '../components/SiteImage'
+import { Link } from 'react-router-dom'
+import { blogPosts } from '../data/blog'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Database, Server, Cog, CheckCircle, ChevronDown } from 'lucide-react'
@@ -210,7 +213,7 @@ export default function AdvancedDataServices() {
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -left-16 w-72 h-72 rounded-full bg-black/10 blur-3xl pointer-events-none" />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <span className="inline-block bg-white/15 border border-white/20 text-white text-sm font-semibold px-5 py-1.5 rounded-full mb-7 uppercase tracking-widest backdrop-blur-sm">
               Complex Data, Simplified
             </span>
@@ -243,7 +246,7 @@ export default function AdvancedDataServices() {
               {['PostgreSQL', 'MongoDB', 'Elastic', 'EDB Postgres', 'YugabyteDB'].map((tech) => (
                 <span
                   key={tech}
-                  className="bg-orange-50 text-[#ed8416] border border-orange-200/70 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide hover:bg-orange-100 transition-colors"
+                  className="bg-orange-50 text-[#994900] border border-orange-200/70 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide hover:bg-orange-100 transition-colors"
                 >
                   {tech}
                 </span>
@@ -267,7 +270,7 @@ export default function AdvancedDataServices() {
           >
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ed8416] mb-3">What we deliver</p>
             <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">Database Services</h2>
-            <div className="flex items-center justify-center gap-3 text-sm text-gray-400 font-medium">
+            <div className="flex items-center justify-center gap-3 text-sm text-gray-600 font-medium">
               <span>Design</span>
               <span className="w-1 h-1 rounded-full bg-[#ed8416] inline-block" />
               <span>Implementation</span>
@@ -317,7 +320,7 @@ export default function AdvancedDataServices() {
                         imageOnLeft ? 'order-1' : 'order-1 lg:order-2'
                       }`}
                     >
-                      <img
+                      <SiteImage
                         src={service.imageSrc}
                         alt={service.imageAlt}
                         className="absolute inset-0 h-full w-full object-cover"
@@ -359,12 +362,15 @@ export default function AdvancedDataServices() {
 
                       {/* Accordion items */}
                       <div className="flex-1 divide-y divide-gray-100/80 bg-white">
-                        {service.details.map((detail) => {
+                        {service.details.map((detail, detailIndex) => {
+                          const panelId = `capability-${idx}-${detailIndex}`
                           const isOpen = openItems[service.title] === detail.title
                           return (
                             <div key={detail.title}>
                               <button
                                 type="button"
+                                aria-expanded={isOpen}
+                                aria-controls={panelId}
                                 onClick={() => toggleItem(service.title, detail.title)}
                                 className={`w-full text-left px-6 py-4 flex items-center justify-between gap-4 transition-colors duration-150 ${
                                   isOpen ? 'bg-orange-50/50' : 'hover:bg-gray-50/60'
@@ -372,7 +378,7 @@ export default function AdvancedDataServices() {
                               >
                                 <span
                                   className={`font-semibold text-sm transition-colors duration-150 ${
-                                    isOpen ? 'text-[#c96d12]' : 'text-gray-800'
+                                    isOpen ? 'text-[#B05600]' : 'text-gray-800'
                                   }`}
                                 >
                                   {detail.title}
@@ -386,10 +392,10 @@ export default function AdvancedDataServices() {
 
                               {/* Smooth CSS slide */}
                               <div
-                                className="overflow-hidden transition-all duration-300 ease-in-out"
-                                style={{ maxHeight: isOpen ? '600px' : '0px' }}
+                                id={panelId}
+                                className={`capability-panel ${isOpen ? 'is-open' : ''}`}
                               >
-                                <div className="px-6 pb-5 border-t border-orange-100 bg-orange-50/25">
+                                <div className="px-6 bg-orange-50/25">
                                   <p className="text-gray-600 text-sm leading-relaxed pt-4 mb-3">
                                     {detail.summary}
                                   </p>
@@ -402,7 +408,7 @@ export default function AdvancedDataServices() {
                                     ))}
                                   </ul>
                                   {/* Outcome box */}
-                                  <div className="flex items-start gap-3 bg-white border border-orange-200/60 rounded-xl px-4 py-3 shadow-[0_1px_4px_rgba(237,132,22,0.07)]">
+                                  <div className="mb-5 flex items-start gap-3 bg-white border border-orange-200/60 rounded-xl px-4 py-3 shadow-[0_1px_4px_rgba(237,132,22,0.07)]">
                                     <span className="text-[#ed8416] font-bold text-sm mt-0.5">→</span>
                                     <p className="text-sm text-gray-700 leading-relaxed">
                                       <span className="font-semibold text-gray-900">Outcome: </span>
@@ -422,6 +428,18 @@ export default function AdvancedDataServices() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">PostgreSQL guides</h2>
+        <div className="grid sm:grid-cols-2 gap-6">
+          {blogPosts.filter(post => post.descriptorLine.includes('PostgreSQL')).map(post => (
+            <Link key={post.slug} to={`/blogs/${post.slug}`} className="flex items-center gap-4 font-semibold text-gray-800 hover:text-[#B05600]">
+              {post.cover && <img src={post.cover} loading="lazy" alt="" width={800} height={450} className="w-1/3 rounded-lg" />}
+              {post.title}
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -451,7 +469,7 @@ export default function AdvancedDataServices() {
             </p>
             <a
               href="mailto:sales@sunfinity.tech"
-              className="inline-flex items-center gap-2 bg-white text-[#ed8416] px-10 py-4 rounded-xl font-bold hover:bg-orange-50 transition-colors shadow-xl text-base"
+              className="inline-flex items-center gap-2 bg-white text-[#B05600] px-10 py-4 rounded-xl font-bold hover:bg-orange-50 transition-colors shadow-xl text-base"
             >
               Reach Out for a Free Migration Assessment
             </a>

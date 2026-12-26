@@ -31,3 +31,40 @@ for (const path of paths) {
 const shell = await readFile('dist/spa.html', 'utf8')
 assert.ok(shell.includes('<div id="root"></div>') && !shell.includes('rel="canonical"'))
 console.log(paths.length + ' routes checked, including live careers shell and original email links')
+
+const redirects = await readFile('dist/_redirects', 'utf8')
+assert.match(redirects, /^\/index\.html\s+\/\s+301!$/m)
+assert.match(redirects, /^\/careers\/:slug\s+\/spa\.html\s+200$/m)
+assert.doesNotMatch(redirects, /^\/\*\s/m)
+const missing = await readFile('dist/404.html', 'utf8')
+assert.match(missing, /content="noindex"/)
+assert.match(missing, /href="\/careers"/)
+const home = await readFile('dist/index.html', 'utf8')
+assert.match(home, /id="service-links"[^>]*hidden/)
+assert.match(home, /href="\/staffing-services"/)
+assert.match(home, /srcSet="[^"]+\.webp 540w/i)
+const images = JSON.parse(await readFile('src/app/data/images.json', 'utf8'))
+for (const image of Object.values(images)) {
+  const sources = image.srcSet?.split(', ').map(entry => entry.split(' ')[0]) ?? [image.src]
+  for (const src of sources) {
+    const file = await readFile('dist' + src)
+    if (src.endsWith('.webp')) assert.equal(file.toString('ascii', 8, 12), 'WEBP', src)
+  }
+}
+console.log('Redirect rules, 404 page, service links and optimized assets checked')
+
+const podcastHTML = await readFile('dist/podcasts.html', 'utf8')
+for (const title of [
+  'Value Selling - Amol Diwanji',
+  'The trusted advisor - Abhishek Singh',
+  'Evolution of the SE role over the years - Rajesh Goel',
+  'Episode 1 with Abhijit Potnis',
+]) assert.ok(podcastHTML.includes('>' + title + '</a>'), title)
+assert.ok(home.includes('href="#services"') && home.includes('id="services"'))
+for (const path of ['/advanced-data-services', '/business-intelligence-and-analytics']) {
+  const html = await readFile('dist' + path + '.html', 'utf8')
+  const panels = [...html.matchAll(/aria-controls="(capability-[^"]+)"/g)].map(m => m[1])
+  assert.ok(panels.length && panels.length === new Set(panels).size)
+  for (const panel of panels) assert.ok(html.includes('id="' + panel + '"'))
+}
+console.log('Podcast titles, service navigation and accordion controls checked')

@@ -9,10 +9,10 @@ type PodcastCardProps = {
 }
 
 export default function PodcastCard({ episode, index }: PodcastCardProps) {
-  const { metadata, loading, error, videoId } = useYouTubeMetadata(episode.youtubeUrl)
+  const { metadata, loading, error, videoId } = useYouTubeMetadata(episode.youtubeUrl, Boolean(episode.title && episode.cover))
 
-  const title = metadata?.title || 'Loading…'
-  const thumbnailUrl = metadata?.thumbnailUrl ?? ''
+  const title = episode.title || metadata?.title || episode.cover?.title || 'Watch episode on YouTube'
+  const thumbnailUrl = episode.cover?.src ?? metadata?.thumbnailUrl ?? ''
   const hasMeta =
     Boolean(episode.channel) || Boolean(episode.publishedAt) || Boolean(episode.duration)
 
@@ -31,9 +31,9 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
         className="relative block aspect-video overflow-hidden bg-stone-200"
       >
         {thumbnailUrl ? (
-          <img
+          <img loading="lazy"
             src={thumbnailUrl}
-            alt={loading ? 'Podcast episode' : title}
+            alt={title}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
@@ -46,7 +46,7 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
         </span>
       </a>
 
-      <div className="flex flex-col flex-1 p-8 md:p-10">
+      <div className="flex flex-col flex-1 p-6 lg:p-9">
         {hasMeta && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-500 mb-5">
             {episode.channel && <span>{episode.channel}</span>}
@@ -56,7 +56,7 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
             {episode.publishedAt && (
               <span>
                 {new Date(episode.publishedAt).toLocaleDateString('en-IN', {
-                  year: 'numeric',
+                  timeZone: 'UTC', year: 'numeric',
                   month: 'long',
                   day: 'numeric',
                 })}
@@ -75,8 +75,8 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
         )}
 
         <h2
-          className={`text-xl md:text-2xl font-bold text-stone-900 mb-4 leading-snug group-hover:text-[#c96d12] transition-colors ${
-            loading ? 'animate-pulse text-stone-400' : ''
+          className={`text-xl md:text-2xl font-bold text-stone-900 mb-4 leading-snug group-hover:text-[#B05600] transition-colors ${
+            loading && !episode.title ? 'animate-pulse text-stone-400' : ''
           }`}
         >
           <a
@@ -89,7 +89,7 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
           </a>
         </h2>
 
-        {error && (
+        {error && !episode.title && (
           <p className="text-sm text-amber-700 mb-3">
             {error}
             {videoId ? ` (ID: ${videoId})` : ''}
@@ -102,7 +102,7 @@ export default function PodcastCard({ episode, index }: PodcastCardProps) {
           href={episode.youtubeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[#ed8416] font-semibold hover:text-[#c96d12] transition-colors mt-auto"
+          className="inline-flex items-center gap-2 text-[#B05600] font-semibold hover:text-[#c96d12] transition-colors mt-auto"
         >
           Watch on YouTube
           <Play className="w-4 h-4" fill="currentColor" />

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Executive Connections with Naresh Purohit</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="56" y="95" font-size="18" letter-spacing="3">PRESALES PODCAST</text>
+    <text x="55" y="397" font-size="30" letter-spacing="-0.6">with Naresh Purohit</text>
+    <g font-size="66" letter-spacing="-3.9">
+      <text x="49" y="248">Executive</text>
+      <text x="49" y="314">Connections</text>
+    </g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M59 344Q168 322 404 337Q179 331 110 350" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- A paper plane threading its way between offices -->
+      <path stroke-dasharray="9 13" d="M487 300C438 172 675 179 579 116C523 82 480 212 664 129"/>
+      <path fill="#ff922c" d="M595 96L757 48L699 167L665 127L636 149L640 112Z"/>
+      <path d="M640 112L757 48L665 127M636 149L665 127"/>
+      <path d="M551 81L523 69M572 65L562 42M758 120L777 110"/>
+      <path fill="#fffdf7" d="M439 454L441 282L536 255L581 285L579 454Z"/>
+      <path fill="#ff922c" d="M536 255L581 285L579 454H539Z"/>
+      <path d="M461 301L519 285M461 328L519 312M460 355L519 339M460 382L519 366M460 410L519 394M552 304L553 431M567 313L568 429"/>
+      <path fill="#fffdf7" d="M641 456L643 238L710 185L784 217L789 455Z"/>
+      <path fill="#20201f" d="M643 238L710 185L713 458H641Z"/>
+      <path stroke="#fffdf7" d="M659 249L660 414M677 234L677 420M694 221L694 409"/>
+      <path stroke-width="8" d="M733 231v14M760 242v14M733 270v14M760 281v14M733 309v14M760 320v14M733 348v14M760 359v14M733 387v14M760 398v14"/>
+      <path fill="#ff922c" d="M558 455L560 359L621 326L668 349L669 457Z"/>
+      <path d="M621 326L622 449M575 374L606 358M575 399L606 383M575 424L606 408M638 367V441M653 374V439"/>
+      <path stroke="#f38119" d="M591 249V223M568 255L553 235M614 251L626 232"/>
+    </g>
+  </g>
+</svg>

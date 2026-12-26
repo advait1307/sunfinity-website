@@ -30,9 +30,9 @@ export default function BlogPost() {
       <Navigation />
 
       <article className="pt-28 pb-20 md:pt-32 md:pb-24">
-        <div className="w-[70%] max-w-full min-w-0 mx-auto px-6 lg:px-8">
+        <div className="w-full max-w-4xl min-w-0 mx-auto px-3 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -45,7 +45,10 @@ export default function BlogPost() {
             </Link>
 
             <div className="bg-white rounded-2xl border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
-              <header className="px-8 md:px-12 pt-10 md:pt-12 pb-8 border-b border-stone-100 bg-white">
+              {post.cover && (
+                <img src={post.cover} alt="" width={800} height={450} className="w-full h-auto" />
+              )}
+              <header className="px-5 md:px-12 pt-10 md:pt-12 pb-8 border-b border-stone-100 bg-white">
                 <p className="text-[0.7rem] md:text-xs font-semibold uppercase tracking-[0.12em] text-stone-500 mb-3">
                   {post.publicationLine}
                 </p>
@@ -54,7 +57,7 @@ export default function BlogPost() {
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-[#ed8416]" />
                     {new Date(post.date).toLocaleDateString('en-IN', {
-                      year: 'numeric',
+                      timeZone: 'UTC', year: 'numeric',
                       month: 'long',
                       day: 'numeric',
                     })}
@@ -69,13 +72,13 @@ export default function BlogPost() {
                 </h1>
               </header>
 
-              <div className="px-8 md:px-12 py-10 md:py-12 bg-[#fafaf8]">
+              <div className="px-5 md:px-12 py-10 md:py-12 bg-[#fafaf8] [overflow-wrap:anywhere]">
                 <BlogArticleBlocks blocks={post.blocks} />
               </div>
 
               <footer className="px-8 md:px-12 py-5 border-t border-stone-200 bg-stone-50/80">
                 <p className="text-center text-xs text-stone-500 tracking-wide">
-                  sunfinity.tech <span className="text-stone-300 mx-2">|</span> Advanced Data Services
+                  sunfinity.tech <span className="text-stone-300 mx-2">|</span> <Link to="/advanced-data-services" className="hover:underline">Advanced Data Services</Link>
                 </p>
               </footer>
             </div>

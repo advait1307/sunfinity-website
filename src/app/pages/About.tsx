@@ -1,3 +1,4 @@
+import SiteImage from '../components/SiteImage'
 import { motion } from 'framer-motion'
 import Navigation from '../components/Navigation'
 import Footer from '../components/Footer'
@@ -40,7 +41,7 @@ export default function About() {
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
@@ -58,21 +59,21 @@ export default function About() {
       </section>
 
       {/* Foundation */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">Our Foundation</span>
+              <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">Our Foundation</span>
               <h2 className="text-4xl font-bold text-gray-900 mt-3 mb-6">
                 Enterprise expertise.<br />Startup agility.
               </h2>
               <p className="text-gray-600 leading-relaxed mb-5">
-                Built on a foundation of deep industry expertise, Sunfinity is founded by veterans from global giants like <strong>Wipro, HPE, Dell EMC, UI Path, Commvault, FIS</strong> and <strong>TCS</strong>. The company combines the agility of a startup with the strategic sophistication of seasoned IT leadership.
+                Built on a foundation of deep industry expertise, Sunfinity is founded by veterans from global giants like <strong>Wipro, HPE, Dell EMC, UiPath, Commvault, FIS</strong> and <strong>TCS</strong>. The company combines the agility of a startup with the strategic sophistication of seasoned IT leadership.
               </p>
               <p className="text-gray-600 leading-relaxed mb-5">
                 At its core, Sunfinity is dedicated to simplifying complexity — whether that is in the intricate world of data management or the demanding landscape of modern technical sales.
@@ -118,7 +119,7 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">The Team</span>
+            <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">The Team</span>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3">Leadership</h2>
           </motion.div>
 
@@ -139,7 +140,7 @@ export default function About() {
                   aria-label={`${member.name} LinkedIn profile`}
                   className="block h-64 md:h-72 bg-gray-100 overflow-hidden"
                 >
-                  <img
+                  <SiteImage
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover"

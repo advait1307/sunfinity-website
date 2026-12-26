@@ -1,3 +1,4 @@
+import SiteImage from '../components/SiteImage'
 import { motion } from 'framer-motion'
 import Navigation from '../components/Navigation'
 import Footer from '../components/Footer'
@@ -67,7 +68,7 @@ function PartnerLogoLink({
       className={className}
       aria-label={`Visit ${name} website`}
     >
-      <img src={logo} alt={name} className="max-h-full max-w-full object-contain" />
+      <SiteImage src={logo} alt={name} className="max-h-full max-w-full object-contain" />
     </a>
   )
 }
@@ -89,7 +90,7 @@ export default function Partnerships() {
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >

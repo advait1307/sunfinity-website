@@ -50,7 +50,7 @@ export default function SalesforceConsulting() {
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center text-white">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
@@ -68,7 +68,7 @@ export default function SalesforceConsulting() {
       </section>
 
       {/* Intro */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -78,7 +78,7 @@ export default function SalesforceConsulting() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <span className="text-[#ed8416] font-semibold text-sm uppercase tracking-widest">End-to-End Expertise</span>
+              <span className="text-[#B05600] font-semibold text-sm uppercase tracking-widest">End-to-End Expertise</span>
               <h2 className="text-4xl font-bold text-gray-900">
                 Complete Salesforce services
               </h2>
@@ -130,7 +130,7 @@ export default function SalesforceConsulting() {
                       { step: '04', title: 'Staffing', desc: 'Skilled professionals across architecture, development, and administration.' },
                     ].map((item) => (
                       <div key={item.step} className="flex items-start gap-4">
-                        <span className="text-3xl font-black text-[#ed8416] opacity-30 leading-none">{item.step}</span>
+                        <span className="text-3xl font-black text-[#B05600] leading-none">{item.step}</span>
                         <div>
                           <p className="font-semibold text-gray-900">{item.title}</p>
                           <p className="text-gray-500 text-sm">{item.desc}</p>
@@ -206,7 +206,7 @@ export default function SalesforceConsulting() {
               {expertise.map((item) => (
                 <span
                   key={item}
-                  className="bg-orange-50 text-[#ed8416] border border-orange-200/70 px-4 py-1.5 rounded-full text-sm font-semibold"
+                  className="bg-orange-50 text-[#994900] border border-orange-200/70 px-4 py-1.5 rounded-full text-sm font-semibold"
                 >
                   {item}
                 </span>
@@ -231,7 +231,7 @@ export default function SalesforceConsulting() {
             </p>
             <a
               href="mailto:sales@sunfinity.tech"
-              className="inline-flex items-center gap-2 bg-white text-[#ed8416] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 bg-white text-[#B05600] px-10 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors shadow-lg"
             >
               Contact Us
             </a>

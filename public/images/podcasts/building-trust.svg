@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Building Trust with Abhishek Singh</title>
+  <rect width="800" height="450" fill="#fff5df"/>
+  <g fill="#20201f" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="56" y="95" font-size="18" letter-spacing="3">PRESALES PODCAST</text>
+    <text x="55" y="397" font-size="30" letter-spacing="-0.6">with Abhishek Singh</text>
+    <g font-size="94" letter-spacing="-5.2">
+      <text x="49" y="225">Building</text>
+      <text x="49" y="314">Trust</text>
+    </g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M59 344Q168 322 271 337Q179 331 110 350" stroke="#f88a22" stroke-width="8"/>
+    <g stroke="#20201f" stroke-width="5">
+      <!-- Two hands meeting below a heart -->
+      <path fill="#ff922c" d="M604 172C577 155 528 117 548 84C562 61 592 70 602 94C616 63 651 60 663 86C679 119 629 154 604 172Z"/>
+      <path d="M521 121l-25 -4M529 89l-21 -17M603 49l-1 -25M679 67l16 -19M692 109l25 -5"/>
+      <path fill="#fffdf7" d="M438 249L514 210Q546 191 576 202L612 217L689 286Q711 313 678 320Q680 341 653 341Q651 363 627 359Q621 381 597 370L481 317Z"/>
+      <path fill="#fffdf7" d="M758 233L678 197Q647 180 614 190L562 215Q547 221 546 253Q549 268 566 258L590 237L614 236L689 299L747 276Z"/>
+      <path d="M677 320L630 283M653 341L608 307M627 359L590 331M615 236Q643 248 659 238"/>
+      <path fill="#fffdf7" d="M492 317Q481 306 500 287Q514 272 525 286Q532 295 513 315Q501 326 492 317ZM511 333Q501 322 525 298Q541 284 549 301Q554 311 531 333Q518 344 511 333ZM533 349Q524 340 546 317Q562 302 570 318Q576 330 555 349Q542 360 533 349ZM557 363Q548 355 568 336Q581 323 591 337Q597 348 579 364Q566 375 557 363Z"/>
+      <path fill="#ff922c" d="M414 233L479 200L524 276L438 344Q415 304 414 233Z"/>
+      <path fill="#20201f" d="M803 156L696 194L732 305L807 293Z"/>
+      <path fill="#fffdf7" d="M479 200L497 192L541 264L524 276ZM695 194L674 201L711 304L732 305Z"/>
+      <path d="M443 252L466 299M461 238L485 282"/>
+      <path stroke="#fffdf7" d="M728 205L749 267M748 199L771 262M769 191L790 254"/>
+      <path stroke="#f38119" d="M494 365L476 381M525 385L516 408M671 370L689 389"/>
+    </g>
+  </g>
+</svg>
